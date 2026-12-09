@@ -6,7 +6,7 @@ import Layout from '../components/Layout.astro';
 import Header from '../components/Header.astro';
 import { Image } from 'astro:assets';
 import { salonsNav } from '../lib/prestations-shared';
-import { buildBreadcrumb } from '../lib/schema';
+import { buildBreadcrumb, orgRef } from '../lib/schema';
 import { getGoogleReviews } from '../lib/places';
 import SiteFooter from '../components/SiteFooter.astro';
 import CtaBlock from '../components/CtaBlock.astro';
@@ -60,7 +60,7 @@ const person = {
     { '@type': 'EducationalOccupationalCredential', name: 'CAP Coiffure', credentialCategory: 'diplôme' },
     { '@type': 'EducationalOccupationalCredential', name: 'BP Coiffure', credentialCategory: 'diplôme' },
   ],
-  worksFor: { '@type': 'Organization', name: 'Eric Di Martino', url: new URL('/', Astro.site).href },
+  worksFor: orgRef,
   sameAs: [
     'https://www.instagram.com/eric_di_martino/',
     'https://www.instagram.com/salon_eric_di_martino_grenoble/',

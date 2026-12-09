@@ -25,6 +25,7 @@ export const headSpa = {
     eyebrow: 'Rituel signature · Grenoble',
     titre: 'Head Spa',
     titreEm: 'japonais',
+    titreVille: 'à Grenoble', // dans le H1 (SEO local), en plus petit sous le titre
     lede:
       "Un soin du cuir chevelu d'inspiration japonaise, mené dans une cabine dédiée. Vapeur tiède, massage crânien, rituels d'huiles précieuses : un voyage sensoriel pour relâcher le mental et révéler la beauté du cheveu.",
     meta: [
@@ -154,8 +155,8 @@ export const headSpa = {
   },
 
   seo: {
-    title: 'Head spa japonais à Grenoble : rituel signature | Eric Di Martino',
+    title: 'Head spa japonais à Grenoble | Eric Di Martino',
     description:
-      'Head spa japonais au salon Eric Di Martino, place Victor Hugo à Grenoble : diagnostic du cuir chevelu, massage crânien shiatsu. Rituels 1h15 à 2h30, dès 120 €.',
+      'Head spa japonais place Victor Hugo à Grenoble, salon Eric Di Martino : diagnostic du cuir chevelu, massage crânien shiatsu. De 1h15 à 2h30, dès 120 €.',
   },
 };

@@ -26,6 +26,7 @@ export const montbonnot: SalonData = {
   // — Réel (saisi / vérifié sur Google) —
   nom: 'Eric Di Martino',
   ville: 'Montbonnot',
+  localite: 'Montbonnot-Saint-Martin', // NAP = fiche Google Business (schema uniquement)
   accroche: 'Le bon geste, après la bonne question.',
   titreSeo: 'Coiffeur et coloriste visagiste à Montbonnot',
   adresse: '1435 avenue de l’Europe',
@@ -89,7 +90,7 @@ export const montbonnot: SalonData = {
     eyebrow: 'Notre maison',
     titre: 'Le salon de Montbonnot.',
     paragraphes: [
-      'Avenue de l’Europe, à deux pas de Botanic et d’Union Primeur, notre salon de coiffure de Montbonnot-Saint-Martin réunit sur 120 m² la coiffure et la beauté de la femme. Ouvert en 2021, il accueille le Grésivaudan et l’agglomération grenobloise.',
+      'Avenue de l’Europe, à deux pas de Botanic et d’Union Primeur, notre salon de coiffure de Montbonnot-Saint-Martin réunit sur 120 m² la coiffure et la beauté de la femme. Ouvert en 2020 aux portes de Meylan, il accueille le Grésivaudan et l’agglomération grenobloise.',
       'Une clientèle moderne et soucieuse de la santé de ses cheveux y trouve des coiffeurs exigeants sur la technique, et Audrey pour la beauté du regard : création de ligne de sourcils, maquillage permanent et teinture. Chaque rendez-vous commence par une vraie consultation.',
       'Parking gratuit sur place et accès PMR complet : parking, entrée adaptée et toilettes accessibles. En bus, lignes T80 et T85, arrêt Montbonnot Gare.',
     ],

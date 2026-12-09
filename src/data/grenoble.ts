@@ -75,6 +75,7 @@ export interface Prestation {
 export interface SalonData {
   nom: string;
   ville: string;
+  localite?: string; // commune officielle pour le schema/NAP si différente de `ville` (ex. Montbonnot-Saint-Martin)
   accroche: string; // grande accroche éditoriale (hero)
   titreSeo: string; // H1 descriptif (SEO local) — mesuré, jamais géant
   heroTexte: string; // lede sous le H1
@@ -216,7 +217,7 @@ export const grenoble: SalonData = {
       eyebrow: 'Au masculin',
       titre: 'Barbier à Grenoble, sur rendez-vous',
       texte:
-        'Coupe, taille de barbe et entretien, avec la même exigence de précision et la même tranquillité. Un espace barbier discret, dans l’esprit de la maison.',
+        'Votre coiffeur homme et barbier à Grenoble : coupe, taille de barbe et entretien, avec la même exigence de précision et la même tranquillité. Un espace barbier discret, dans l’esprit de la maison.',
       points: ['Coupe homme & dégradé', 'Taille de barbe', 'Contours nets', 'Serviette chaude'],
       prix: 'dès 28 €',
       prixDetail: '30 min',

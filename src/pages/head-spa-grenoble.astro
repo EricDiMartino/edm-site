@@ -7,7 +7,7 @@ import AnalyseCapillaire from '../components/AnalyseCapillaire.astro';
 import { headSpa as h } from '../data/head-spa';
 import { grenoble } from '../data/grenoble';
 import heroImg from '../assets/salons/grenoble/headspa/hero.webp';
-import { buildBreadcrumb } from '../lib/schema';
+import { buildBreadcrumb, orgRef, serviceChannels } from '../lib/schema';
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const telHref = 'tel:' + h.telephone.replace(/[^0-9+]/g, '');
@@ -24,13 +24,6 @@ const ICONS: Record<string, string> = {
 };
 
 // Schémas SEO/GEO
-const provider = {
-  '@type': 'HairSalon',
-  name: `Eric Di Martino, ${h.ville}`,
-  telephone: h.telephone,
-  address: { '@type': 'PostalAddress', streetAddress: h.lieu.adresse, postalCode: h.lieu.codePostal, addressLocality: h.ville, addressCountry: 'FR' },
-  sameAs: [h.instagram.url],
-};
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -39,7 +32,8 @@ const serviceSchema = {
   description: h.seo.description,
   url: canonical,
   areaServed: h.ville,
-  provider,
+  provider: orgRef,
+  availableChannel: serviceChannels([h.ville]),
   offers: h.tarifs.formules.map((f) => ({ '@type': 'Offer', name: f.nom, price: f.prix, priceCurrency: 'EUR', url: canonical })),
 };
 const faqSchema = {
@@ -77,12 +71,12 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent([h.lieu.adr
   <div class="headspa" data-planity={grenoble.planityKey} data-cat={headSpaServiceSet}>
     <!-- HERO -->
     <section class="hs-hero">
-      <Image class="hs-hero-bg" src={heroImg} widths={[1200, 1800, 2400]} sizes="100vw" alt="" loading="eager" />
+      <Image class="hs-hero-bg" src={heroImg} widths={[1200, 1800, 2400]} sizes="100vw" alt="Soin head spa japonais au salon Eric Di Martino Grenoble" loading="eager" fetchpriority="high" />
       <div class="hs-hero-scrim" aria-hidden="true"></div>
       <div class="hs-hero-inner">
-        <div class="hs-hero-copy reveal">
+        <div class="hs-hero-copy">
           <p class="hs-eyebrow">{h.hero.eyebrow}</p>
-          <h1 class="hs-display">{h.hero.titre}<br /><em>{h.hero.titreEm}</em></h1>
+          <h1 class="hs-display">{h.hero.titre}<br /><em>{h.hero.titreEm}</em> <span class="hs-display-ville">{h.hero.titreVille}</span></h1>
           <p class="hs-lede">{h.hero.lede}</p>
           <div class="hs-actions">
             <a class="btn btn-action btn-lg" href={h.reservationUrl}>Réserver mon rituel</a>
@@ -92,7 +86,7 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent([h.lieu.adr
             </a>
           </div>
         </div>
-        <div class="hs-hero-side reveal" data-d="1">
+        <div class="hs-hero-side">
           <ul class="hs-meta">
             {heroMeta.map((m) => (
               <li><span class="hs-meta-label">{m.label}</span><span class="hs-meta-val">{m.valeur}</span></li>
@@ -341,6 +335,7 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent([h.lieu.adr
       color: #fdfbf7; margin: 0 0 1.3rem;
     }
     .hs-display em { color: var(--hs-copper); font-weight: 320; }
+    .hs-display-ville { display: block; margin-top: 0.6rem; font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem); line-height: 1.2; letter-spacing: 0; font-weight: 300; color: var(--hs-cream); }
     .hs-lede { font-size: clamp(1.05rem, 1rem + 0.5vw, 1.2rem); line-height: 1.6; color: var(--hs-cream); max-width: 46ch; margin: 0; font-weight: 300; }
     .hs-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.9rem; }
     .hs-ghost { background: transparent; color: #fdfbf7; border: 1px solid var(--hs-line); }

@@ -7,7 +7,8 @@ import { grenoble } from '../data/grenoble';
 import { montbonnot } from '../data/montbonnot';
 import { voiron } from '../data/voiron';
 import { aixLesBains } from '../data/aix-les-bains';
-import { buildBreadcrumb } from '../lib/schema';
+import { buildBreadcrumb, orgRef } from '../lib/schema';
+import { salonChannels } from '../lib/prestations-shared';
 import SiteFooter from '../components/SiteFooter.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 
@@ -40,12 +41,8 @@ const service = {
   description: p.seo.description,
   url: canonical,
   areaServed,
-  provider: SALONS.map((s) => ({
-    '@type': 'HairSalon',
-    name: `Eric Di Martino, ${s.ville}`,
-    telephone: s.telephone,
-    address: { '@type': 'PostalAddress', streetAddress: s.adresse, postalCode: s.codePostal, addressLocality: s.ville, addressCountry: 'FR' },
-  })),
+  provider: orgRef,
+  availableChannel: salonChannels,
 };
 const breadcrumb = buildBreadcrumb([{ name: 'Accueil', item: new URL('/', Astro.site).href }, { name: 'Prestations', item: canonical }]);
 const faqSchema = {
@@ -65,7 +62,7 @@ const faqSchema = {
   <main>
     <!-- HERO -->
     <section class="section pr-hero">
-      <div class="reveal">
+      <div>
         <p class="label">{p.hero.eyebrow}</p>
         <h1 class="editorial pr-h1">{p.hero.titre} <em class="ital">{p.hero.titreEm}</em></h1>
         <p class="lede pr-lede">{p.hero.lede}</p>

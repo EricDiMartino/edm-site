@@ -17,6 +17,21 @@
       "permanent": false
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/prestations-coiffure/femme/",
+      "destination": "/prestations-coiffure/",
+      "permanent": true
+    },
+    {
+      "source": "/prestations-coiffure/homme/",
+      "destination": "/prestations-coiffure/",
+      "permanent": true
+    },
+    {
       "source": "/site-edm/coiffeur-grenoble/",
       "destination": "/salon-de-coiffure/grenoble/",
       "permanent": true
@@ -364,7 +379,7 @@
   ],
   "headers": [
     {
-      "source": "/calculette-en-ligne",
+      "source": "/calculette-en-ligne/",
       "headers": [
         {
           "key": "X-Robots-Tag",

@@ -9,7 +9,7 @@ import Header from '../components/Header.astro';
 import audreyPhoto from '../assets/salons/montbonnot/equipe/audrey.webp';
 import { salonsNav } from '../lib/prestations-shared';
 import { montbonnot as m } from '../data/montbonnot';
-import { buildBreadcrumb } from '../lib/schema';
+import { buildBreadcrumb, orgRef, serviceChannels } from '../lib/schema';
 import SiteFooter from '../components/SiteFooter.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 
@@ -60,13 +60,6 @@ const faq = [
 ];
 
 // Schémas SEO / GEO
-const provider = {
-  '@type': 'BeautySalon',
-  name: `Eric Di Martino, ${m.ville}`,
-  telephone: m.telephone,
-  address: { '@type': 'PostalAddress', streetAddress: m.adresse, postalCode: m.codePostal, addressLocality: m.ville, addressCountry: 'FR' },
-  sameAs: [m.instagram.url],
-};
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -75,7 +68,8 @@ const serviceSchema = {
   description: 'Création et restructuration de la ligne de sourcils, épilation et entretien, consultation, maquillage permanent (sourcils, lèvres) et teinture des cils, à Montbonnot, avec Audrey.',
   url: canonical,
   areaServed: m.areaServed,
-  provider,
+  provider: orgRef,
+  availableChannel: serviceChannels([m.ville]),
 };
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -85,8 +79,8 @@ const faqSchema = {
 const breadcrumb = buildBreadcrumb([{ name: 'Accueil', item: new URL('/', Astro.site).href }, { name: 'Beauté du regard', item: canonical }]);
 
 const seo = {
-  title: 'Maquillage permanent & beauté du regard à Montbonnot | Eric Di Martino',
-  description: 'Maquillage permanent des sourcils et des lèvres, teinture et restructuration des sourcils, teinture des cils à Montbonnot. Avec Audrey, spécialiste du regard, sur rendez-vous.',
+  title: 'Maquillage permanent & beauté du regard à Montbonnot',
+  description: 'Maquillage permanent sourcils et lèvres, restructuration et teinture des sourcils, teinture des cils à Montbonnot. Avec Audrey, sur rendez-vous.',
 };
 ---
 
@@ -100,7 +94,7 @@ const seo = {
   <main class="bdr" data-planity={m.planityKey} data-cat={regardServiceSets}>
     <!-- HERO -->
     <section class="section bdr-hero">
-      <div class="bdr-hero-copy reveal">
+      <div class="bdr-hero-copy">
         <p class="label">{m.ville} · L'artiste du regard</p>
         <h1 class="editorial bdr-h1">La beauté du <em class="ital">regard</em>.</h1>
         <p class="lede bdr-lede">Beauté du regard à Montbonnot : création et restructuration de la ligne de sourcils, épilation et entretien, par Audrey. Un doute sur votre forme ? On en parle en consultation avant de se lancer. Maquillage permanent et teinture pour aller plus loin, toujours à partir de la forme de votre visage.</p>
@@ -109,7 +103,7 @@ const seo = {
           <a class="btn btn-ghost" href="#univers">Voir les prestations</a>
         </div>
       </div>
-      <aside class="bdr-hero-panel reveal" data-d="1">
+      <aside class="bdr-hero-panel">
         <p class="bdr-panel-eyebrow">En pratique</p>
         <ul class="bdr-panel-list">
           <li><span>Salon</span><span>Montbonnot</span></li>

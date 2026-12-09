@@ -8,8 +8,8 @@ import { grenoble } from '../data/grenoble';
 import { montbonnot } from '../data/montbonnot';
 import { voiron } from '../data/voiron';
 import { aixLesBains } from '../data/aix-les-bains';
-import { salonsNav, areaServed } from '../lib/prestations-shared';
-import { buildBreadcrumb } from '../lib/schema';
+import { salonsNav, areaServed, salonChannels } from '../lib/prestations-shared';
+import { buildBreadcrumb, orgRef } from '../lib/schema';
 import SiteFooter from '../components/SiteFooter.astro';
 import AnalyseCapillaire from '../components/AnalyseCapillaire.astro';
 
@@ -30,12 +30,6 @@ const CONSULT_CAT: Record<string, string> = {
 };
 const offre = c.offre;
 
-const providers = SALONS.map((s) => ({
-  '@type': 'HairSalon',
-  name: `Eric Di Martino, ${s.ville}`,
-  telephone: s.telephone,
-  address: { '@type': 'PostalAddress', streetAddress: s.adresse, postalCode: s.codePostal, addressLocality: s.ville, addressCountry: 'FR' },
-}));
 const service = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -44,7 +38,8 @@ const service = {
   description: c.seo.description,
   url: canonical,
   areaServed,
-  provider: providers,
+  provider: orgRef,
+  availableChannel: salonChannels,
 };
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -64,7 +59,7 @@ const breadcrumb = buildBreadcrumb([{ name: 'Accueil', item: new URL('/', Astro.
   <main>
     <!-- HERO -->
     <section class="section cv-hero">
-      <div class="reveal">
+      <div>
         <p class="label">{c.hero.eyebrow}</p>
         {offre.actif && <p class="cv-badge">{offre.quantite} consultations offertes · jusqu’au {offre.date}</p>}
         <h1 class="editorial cv-h1">{c.hero.titre} <em class="ital">{c.hero.titreEm}</em></h1>

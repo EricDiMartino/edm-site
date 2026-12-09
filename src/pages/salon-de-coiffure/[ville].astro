@@ -8,6 +8,7 @@ import { grenoble } from '../../data/grenoble';
 import { montbonnot } from '../../data/montbonnot';
 import { voiron } from '../../data/voiron';
 import { aixLesBains } from '../../data/aix-les-bains';
+import { ORG_ID, salonId, salonSlug } from '../../lib/schema';
 
 // Un chemin par salon ; le slug d'URL est conservé à l'identique.
 export function getStaticPaths() {
@@ -43,8 +44,10 @@ const salon = liveAvis
 const hairSalon = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
+  '@id': salonId(salonSlug(data.ville)),
   name: `${data.nom}, ${data.ville}`,
   url: canonical,
+  parentOrganization: { '@id': ORG_ID },
   image: ogImage,
   telephone: data.telephone,
   priceRange: data.priceRange,
@@ -52,7 +55,7 @@ const hairSalon = {
     '@type': 'PostalAddress',
     streetAddress: data.adresse,
     postalCode: data.codePostal,
-    addressLocality: data.ville,
+    addressLocality: data.localite ?? data.ville,
     addressCountry: 'FR',
   },
   ...(data.geo && {

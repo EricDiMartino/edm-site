@@ -141,7 +141,7 @@ export const voiron: SalonData = {
   instagramPhotos: [ig1, ig2, ig3, ig4, ig5, ig6],
 
   seo: {
-    title: 'Coiffeur visagiste à Voiron, Pays Voironnais | Eric Di Martino',
+    title: 'Coiffeur visagiste à Voiron | Eric Di Martino',
     description:
       'Salon de coiffure premium à Voiron, avenue du 8 Mai 1945 : coupe, couleur et consultation visagiste sur rendez-vous, dans le Pays Voironnais.',
   },

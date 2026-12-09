@@ -16,7 +16,7 @@ interface Props {
 const { salon } = Astro.props;
 
 // Largeurs responsive par emplacement (capées sous la taille source → pas d'upscale).
-const HERO_WIDTHS = [640, 960, 1280, 1696];
+const HERO_WIDTHS = [640, 960, 1280, 1600];
 const SPLIT_WIDTHS = [480, 768];
 const PORTRAIT_WIDTHS = [240, 360, 480];
 
@@ -74,6 +74,7 @@ const PREST_ICONS: Record<string, string> = {
             alt={`Salon Eric Di Martino, ${salon.ville}`}
             loading="eager"
             fetchpriority="high"
+            quality={70}
           />
         </div>
       </div>

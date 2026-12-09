@@ -9,6 +9,7 @@ import { montbonnot } from '../data/montbonnot';
 import { voiron } from '../data/voiron';
 import { aixLesBains } from '../data/aix-les-bains';
 import { getGoogleReviews } from '../lib/places';
+import { ORG_ID, salonRef } from '../lib/schema';
 import { getCollection } from 'astro:content';
 import CtaBlock from '../components/CtaBlock.astro';
 
@@ -46,18 +47,26 @@ const ICONS: Record<string, string> = {
 };
 
 const canonical = new URL('/', Astro.site).href;
+// Organization = entité racine (#org), référencée par @id depuis toutes les autres pages.
+// Pas d'aggregateRating ici : les notes vivent sur chaque HairSalon (avis Google par fiche).
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORG_ID,
   name: 'Eric Di Martino',
   url: canonical,
+  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  telephone: grenoble.telephone, // salon principal (Grenoble)
   description: 'Salons de coiffure visagistes à Grenoble, Montbonnot, Voiron et Aix-les-Bains. Coupe, couleur, soin, head spa et beauté du regard, à partir d’une vraie consultation.',
   areaServed: ['Grenoble', 'Montbonnot-Saint-Martin', 'Voiron', 'Aix-les-Bains', 'Isère', 'Savoie'],
-  ...(note && { aggregateRating: { '@type': 'AggregateRating', ratingValue: avgNote!.toFixed(1), reviewCount: totalAvis } }),
   sameAs: [
     'https://www.instagram.com/salon_eric_di_martino_grenoble/',
+    'https://www.instagram.com/salon_ericdimartino_montbonnot/',
+    'https://www.instagram.com/salon_eric_di_martino_voiron/',
+    'https://www.instagram.com/salon_ericdimartino_aix/',
     'https://www.facebook.com/salonericdimartino/',
   ],
+  subOrganization: SALONS.map((s) => salonRef(s.ville)),
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Eric Di Martino', url: canonical };
 const videoSchema = {
@@ -71,8 +80,8 @@ const videoSchema = {
 ---
 
 <Layout
-  title="Salons de coiffure visagistes en Isère & Savoie | Eric Di Martino"
-  description="Eric Di Martino : 4 salons de coiffure premium à Grenoble, Montbonnot, Voiron et Aix-les-Bains. Coupe, couleur, head spa, dès une vraie consultation visagiste."
+  title="Coiffeur visagiste en Isère & Savoie | Eric Di Martino"
+  description="Eric Di Martino : 4 salons de coiffure premium à Grenoble, Montbonnot, Voiron et Aix-les-Bains. Coupe, couleur, head spa, après une consultation visagiste."
   canonical={canonical}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(org)} slot="head" />

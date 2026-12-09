@@ -80,7 +80,7 @@ export const prestations = {
   ctaTexte: 'Réservez votre rendez-vous dans le salon de votre choix. Consultation comprise.',
 
   seo: {
-    title: 'Prestations de coiffure : coupe, couleur, soin | Eric Di Martino',
+    title: 'Prestations de coiffure : coupe, couleur | Eric Di Martino',
     description:
       'Coupe, coloration, balayage, lissage, soins, extensions, head spa et mariage chez Eric Di Martino : chaque prestation débute par la consultation visagiste.',
   },
