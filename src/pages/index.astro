@@ -76,6 +76,9 @@ const videoSchema = {
   description: "Eric Di Martino en démonstration : la coiffure des candidates lors d'une élection de Miss Isère et Miss France.",
   thumbnailUrl: new URL('/edm-show-poster.jpg', Astro.site).href,
   contentUrl: new URL('/edm-show.mp4', Astro.site).href,
+  // Date de mise en ligne de la vidéo sur le site (commit c9994ce), requise par Google.
+  uploadDate: '2026-06-08T23:23:12+02:00',
+  duration: 'PT36S',
 };
 ---
 
