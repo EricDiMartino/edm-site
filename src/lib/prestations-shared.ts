@@ -5,6 +5,7 @@ import { grenoble } from '../data/grenoble';
 import { montbonnot } from '../data/montbonnot';
 import { voiron } from '../data/voiron';
 import { aixLesBains } from '../data/aix-les-bains';
+import { orgRef, serviceChannels } from './schema';
 
 const SALONS = [grenoble, montbonnot, voiron, aixLesBains];
 
@@ -17,12 +18,8 @@ export const salonsNav = [
 
 export const areaServed = [...new Set(SALONS.flatMap((s) => s.areaServed ?? []))];
 
-const providers = SALONS.map((s) => ({
-  '@type': 'HairSalon',
-  name: `Eric Di Martino, ${s.ville}`,
-  telephone: s.telephone,
-  address: { '@type': 'PostalAddress', streetAddress: s.adresse, postalCode: s.codePostal, addressLocality: s.ville, addressCountry: 'FR' },
-}));
+// Salons référencés par @id (déclarés en entier sur leur page) : pas de NAP partiel ici.
+export const salonChannels = serviceChannels(SALONS.map((s) => s.ville));
 
 export interface PrestationVariante { nom: string; texte: string }
 export interface PrestationBenefit { titre: string; texte: string; icon: string }
@@ -52,7 +49,8 @@ export function buildPrestationSchemas(data: PrestationData, canonical: string, 
     description: data.seo.description,
     url: canonical,
     areaServed,
-    provider: providers,
+    provider: orgRef,
+    availableChannel: salonChannels,
   };
   const breadcrumb = {
     '@context': 'https://schema.org',

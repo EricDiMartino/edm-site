@@ -4,7 +4,7 @@ import Layout from '../../components/Layout.astro';
 import Header from '../../components/Header.astro';
 import { salonsNav } from '../../lib/prestations-shared';
 import { getCollection, render } from 'astro:content';
-import { buildBreadcrumb } from '../../lib/schema';
+import { buildBreadcrumb, orgRef } from '../../lib/schema';
 import SiteFooter from '../../components/SiteFooter.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 
@@ -29,7 +29,7 @@ const article = {
   datePublished: d.date.toISOString(),
   dateModified: (d.updated ?? d.date).toISOString(),
   author: { '@type': 'Person', name: d.author },
-  publisher: { '@type': 'Organization', name: 'Eric Di Martino' },
+  publisher: orgRef,
   articleSection: d.category,
   mainEntityOfPage: canonical,
   ...(d.cover && { image: new URL(d.cover, Astro.site).href }),
@@ -38,9 +38,11 @@ const breadcrumb = buildBreadcrumb([{ name: 'Accueil', item: new URL('/', Astro.
 const faqSchema = d.faq.length
   ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) }
   : null;
+// <title> ≤ 60 car. : la marque n'est ajoutée que si elle tient (le H1 reste d.title).
+const pageTitle = `${d.title} | Eric Di Martino`.length <= 60 ? `${d.title} | Eric Di Martino` : d.title;
 ---
 
-<Layout title={`${d.title} | Eric Di Martino`} description={d.description} canonical={canonical} ogType="article" ogImage={d.cover ? new URL(d.cover, Astro.site).href : undefined}>
+<Layout title={pageTitle} description={d.description} canonical={canonical} ogType="article" ogImage={d.cover ? new URL(d.cover, Astro.site).href : undefined}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(article)} slot="head" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb)} slot="head" />
   {faqSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} slot="head" />}
@@ -49,13 +51,13 @@ const faqSchema = d.faq.length
 
   <main class="ar">
     <article>
-      <header class="ar-head reveal">
+      <header class="ar-head">
         <p class="ar-meta"><a class="ar-cat" href="/actualites/">{d.category}</a><span class="ar-sep">·</span>{fmtDate(d.date)}<span class="ar-sep">·</span>{lecture} min de lecture</p>
         <h1 class="ar-title">{d.title}</h1>
         <p class="ar-lede lede">{d.description}</p>
       </header>
 
-      {d.cover && <div class="ar-cover reveal" style={`background-image:url(${d.cover})`}></div>}
+      {d.cover && <div class="ar-cover" style={`background-image:url(${d.cover})`}></div>}
 
       <div class="ar-body rt reveal" data-d="1">
         <Content />

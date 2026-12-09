@@ -10,8 +10,8 @@ import { grenoble } from '../data/grenoble';
 import { montbonnot } from '../data/montbonnot';
 import { voiron } from '../data/voiron';
 import { aixLesBains } from '../data/aix-les-bains';
-import { salonsNav, areaServed } from '../lib/prestations-shared';
-import { buildBreadcrumb } from '../lib/schema';
+import { salonsNav, areaServed, salonChannels } from '../lib/prestations-shared';
+import { buildBreadcrumb, orgRef } from '../lib/schema';
 import SiteFooter from '../components/SiteFooter.astro';
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -41,16 +41,10 @@ const faq = [
 ];
 
 const seo = {
-  title: 'Rattrapage couleur ratée à Grenoble, Montbonnot, Voiron & Aix-les-Bains | Eric Di Martino',
-  description: 'Couleur ratée, balayage ou décoloration à corriger, coupe à récupérer ? Nos coloristes visagistes rattrapent après consultation et diagnostic, à Grenoble, Montbonnot, Voiron et Aix-les-Bains.',
+  title: 'Rattrapage couleur ratée à Grenoble | Eric Di Martino',
+  description: 'Couleur ratée ou balayage à corriger ? Nos coloristes visagistes rattrapent après diagnostic, à Grenoble, Montbonnot, Voiron et Aix-les-Bains.',
 };
 
-const providers = SALONS.map((s) => ({
-  '@type': 'HairSalon',
-  name: `Eric Di Martino, ${s.ville}`,
-  telephone: s.telephone,
-  address: { '@type': 'PostalAddress', streetAddress: s.adresse, postalCode: s.codePostal, addressLocality: s.ville, addressCountry: 'FR' },
-}));
 const service = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -59,7 +53,8 @@ const service = {
   description: seo.description,
   url: canonical,
   areaServed,
-  provider: providers,
+  provider: orgRef,
+  availableChannel: salonChannels,
 };
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -83,7 +78,7 @@ const breadcrumb = buildBreadcrumb([
   <main>
     <!-- HERO -->
     <section class="section cr-hero">
-      <div class="reveal">
+      <div>
         <p class="label">Rattrapage couleur &amp; coupe</p>
         <h1 class="editorial cr-h1">Couleur ratée ailleurs ? <em class="ital">On rattrape.</em></h1>
         <p class="lede cr-lede">Couleur qui a viré, balayage raté, décoloration abîmée, coupe à récupérer : nos coloristes visagistes corrigent après consultation et diagnostic, dans le respect du cheveu, à Grenoble, Montbonnot, Voiron et Aix-les-Bains.</p>

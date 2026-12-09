@@ -129,7 +129,7 @@ export const aixLesBains: SalonData = {
   instagramPhotos: [ig1, ig2, ig3, ig4, ig5, ig6],
 
   seo: {
-    title: 'Coiffeur visagiste à Aix-les-Bains (Savoie) | Eric Di Martino',
+    title: 'Coiffeur visagiste à Aix-les-Bains | Eric Di Martino',
     description:
       'Salon de coiffure premium à Aix-les-Bains, bd Président Wilson, en centre-ville : coupe, couleur et consultation visagiste sur rendez-vous, en Savoie.',
   },

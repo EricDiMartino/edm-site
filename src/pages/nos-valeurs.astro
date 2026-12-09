@@ -5,7 +5,7 @@
 import Layout from '../components/Layout.astro';
 import Header from '../components/Header.astro';
 import { salonsNav } from '../lib/prestations-shared';
-import { buildBreadcrumb } from '../lib/schema';
+import { buildBreadcrumb, ORG_ID } from '../lib/schema';
 import SiteFooter from '../components/SiteFooter.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 
@@ -46,6 +46,7 @@ const ICONS: Record<string, string> = {
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORG_ID,
   name: 'Eric Di Martino',
   url: new URL('/', Astro.site).href,
   description: 'Salons de coiffure visagistes engagés : santé du cheveu, accompagnement des personnes touchées par le cancer, recyclage des cheveux (Capillum) et produits vegan (Authentic Beauty Concept).',
@@ -75,7 +76,7 @@ const faqSchema = {
 
   <main>
     <section class="section nv-hero">
-      <div class="reveal">
+      <div>
         <p class="label">Nos valeurs</p>
         <h1 class="editorial nv-h1">Une coiffure <em class="ital">engagée</em>.</h1>
         <p class="lede nv-lede">Chez Eric Di Martino, la beauté ne se sépare pas du soin : la santé du cheveu d’abord, l’accompagnement des plus fragiles, et des choix responsables, du produit jusqu’au recyclage.</p>
