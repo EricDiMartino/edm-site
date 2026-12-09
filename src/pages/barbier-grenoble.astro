@@ -1,0 +1,30 @@
+---
+import Layout from '../components/Layout.astro';
+import PrestationPage from '../components/PrestationPage.astro';
+import { barbier as data, barbierServiceSet } from '../data/prestation-barbier';
+import { grenoble } from '../data/grenoble';
+import { buildPrestationSchemas } from '../lib/prestations-shared';
+import { salonRef, serviceChannels } from '../lib/schema';
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const NOM = 'Barbier';
+const built = buildPrestationSchemas(data, canonical, NOM, Astro.site);
+// Service disponible uniquement au salon de Grenoble (pas les 4 salons).
+const service = {
+  ...built.service,
+  areaServed: grenoble.areaServed,
+  provider: salonRef(grenoble.ville),
+  availableChannel: serviceChannels([grenoble.ville]),
+};
+const { breadcrumb, faqSchema } = built;
+---
+
+<Layout title={data.seo.title} description={data.seo.description} canonical={canonical}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(service)} slot="head" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumb)} slot="head" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} slot="head" />
+  <!-- Réserver : salon de Grenoble + catégorie Planity « Homme » présélectionnés -->
+  <div data-planity={grenoble.planityKey} data-cat={barbierServiceSet}>
+    <PrestationPage data={data} />
+  </div>
+</Layout>

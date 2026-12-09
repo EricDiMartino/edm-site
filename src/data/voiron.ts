@@ -135,6 +135,11 @@ export const voiron: SalonData = {
       reponse:
         'Oui. Nos coloristes réalisent balayage, ombré hair, gloss et coloration sur-mesure à Voiron, sur cheveux blonds comme foncés, après une consultation pour choisir la technique adaptée à votre cheveu.',
     },
+    {
+      question: 'Proposez-vous le head spa à Voiron ?',
+      reponse:
+        'Le head spa japonais est pratiqué uniquement dans la cabine dédiée de notre salon de Grenoble, place Victor Hugo. Au salon de Voiron, nos coiffeurs visagistes et coloristes vous accueillent pour la coupe et la couleur, après consultation.',
+    },
   ],
 
   instagram: { handle: '@salon_eric_di_martino_voiron', url: 'https://www.instagram.com/salon_eric_di_martino_voiron/' },

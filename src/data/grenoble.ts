@@ -222,8 +222,8 @@ export const grenoble: SalonData = {
       prix: 'dès 28 €',
       prixDetail: '30 min',
       image: barbier,
-      lien: '#reserver',
-      lienLabel: 'Prendre rendez-vous',
+      lien: '/barbier-grenoble/',
+      lienLabel: 'Découvrir l’espace barbier',
     },
   ],
 

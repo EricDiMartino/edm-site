@@ -43,6 +43,7 @@ export const prestations = {
     { titre: 'Lissage & soins', texte: 'Lissage, botox capillaire, soins profonds et masques : discipline, brillance et réparation.', lien: '/lissage-soin/', icon: 'leaf' },
     { titre: 'Extensions', texte: 'Longueur, volume ou densité : pose sur-mesure, entretien et dépose, dans le respect du cheveu.', lien: '/extension-cheveux-grenoble/', icon: 'strands' },
     { titre: 'Head spa', texte: 'Rituel japonais du cuir chevelu : vapeur, massage crânien, huiles précieuses. Au salon de Grenoble.', lien: '/head-spa-grenoble/', icon: 'spa' },
+    { titre: 'Barbier', texte: 'Coupe homme, dégradé, taille de barbe et serviette chaude, dans l’espace barbier du salon de Grenoble.', lien: '/barbier-grenoble/', icon: 'scissors' },
     { titre: 'Coiffure de mariage', texte: 'Essai, chignon et coiffure du jour J : un accompagnement dédié pour votre cérémonie.', lien: '/coiffeur-mariage/', icon: 'ring' },
   ] as PrestationCarte[],
 
