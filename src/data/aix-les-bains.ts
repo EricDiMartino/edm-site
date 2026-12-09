@@ -123,6 +123,11 @@ export const aixLesBains: SalonData = {
       reponse:
         'Un temps d’échange avant chaque prestation : morphologie, nature du cheveu, mode de vie. Elle oriente la coupe et la couleur pour un résultat facile à vivre.',
     },
+    {
+      question: 'Proposez-vous le head spa à Aix-les-Bains ?',
+      reponse:
+        'Le head spa japonais est pratiqué uniquement dans la cabine dédiée de notre salon de Grenoble, place Victor Hugo. Au salon de Aix-les-Bains, nos coiffeurs visagistes et coloristes vous accueillent pour la coupe et la couleur, après consultation.',
+    },
   ],
 
   instagram: { handle: '@salon_ericdimartino_aix', url: 'https://www.instagram.com/salon_ericdimartino_aix/' },
