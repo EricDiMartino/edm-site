@@ -219,7 +219,7 @@ export const grenoble: SalonData = {
       texte:
         'Votre coiffeur homme et barbier à Grenoble : coupe, taille de barbe et entretien, avec la même exigence de précision et la même tranquillité. Un espace barbier discret, dans l’esprit de la maison.',
       points: ['Coupe homme & dégradé', 'Taille de barbe', 'Contours nets', 'Serviette chaude'],
-      prix: 'dès 28 €',
+      prix: 'dès 30 €',
       prixDetail: '30 min',
       image: barbier,
       lien: '/barbier-grenoble/',
