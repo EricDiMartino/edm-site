@@ -16,7 +16,7 @@ const schema = {
     {
       '@type': ['Organization', 'EducationalOrganization'],
       '@id': orgId,
-      name: 'Academy Leader',
+      name: 'Éric Di Martino Academy',
       legalName: edxp.nom,
       url: home,
       description: enBrefTexte,
@@ -67,8 +67,8 @@ const schema = {
     <section class="s26">
       <div class="s27">
         <div class="s28">En bref</div>
-        <h2 class="s29">Academy Leader, c'est quoi ?</h2>
-        <p class="s30">Academy Leader est le programme de formation et d'accompagnement propulsé par <b>Eric Di Martino et ses associés</b>. Organisme certifié Qualiopi basé à Montbonnot-Saint-Martin en Isère, il s'adresse aux gérants et futurs gérants de salon de coiffure : <b class="s31">ouverture de salon</b>, <b class="s31">accompagnement vers des salons autonomes</b> et <b class="s31">9 formations d'équipe</b> finançables par l'OPCO EP ou le FAFCEA.<br />Eric et ses associés dirigent quatre salons en Isère et en Savoie et partagent tous leurs secrets à leurs membres.</p>
+        <h2 class="s29">Éric Di Martino Academy, c'est quoi ?</h2>
+        <p class="s30">Éric Di Martino Academy est le programme de formation et d'accompagnement propulsé par <b>Eric Di Martino et ses associés</b>. Organisme certifié Qualiopi basé à Montbonnot-Saint-Martin en Isère, il s'adresse aux gérants et futurs gérants de salon de coiffure : <b class="s31">ouverture de salon</b>, <b class="s31">accompagnement vers des salons autonomes</b> et <b class="s31">9 formations d'équipe</b> finançables par l'OPCO EP ou le FAFCEA.<br />Eric et ses associés dirigent quatre salons en Isère et en Savoie et partagent tous leurs secrets à leurs membres.</p>
       </div>
     </section>
 
@@ -121,7 +121,7 @@ const schema = {
         <div class="s55">
           {equipe.associes.map((a) => (
             <div>
-              <div class="s56 al-media"><Image src={a.photo} alt={`${a.nom}, ${a.role.toLowerCase()}, Academy Leader`} widths={[300, 600]} sizes="(max-width: 700px) 90vw, 360px" /></div>
+              <div class="s56 al-media"><Image src={a.photo} alt={`${a.nom}, ${a.role.toLowerCase()}, Éric Di Martino Academy`} widths={[300, 600]} sizes="(max-width: 700px) 90vw, 360px" /></div>
               <h3 class="s57">{a.nom}</h3>
               <div class="s58">{a.role}</div>
               <p class="s54">{a.p}</p>

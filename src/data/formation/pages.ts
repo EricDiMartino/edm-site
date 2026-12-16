@@ -7,7 +7,7 @@ import type { FinalCta } from '../../components/formation/FormationFinalCta.astr
 import { url } from './site';
 
 export const ouvrirSeo = {
-  "title": "Ouvrir un salon de coiffure rentable : accompagnement en 7 étapes | Academy Leader",
+  "title": "Ouvrir un salon de coiffure rentable : accompagnement en 7 étapes | Éric Di Martino Academy",
   "description": "Étude de zone, coût minute, prévisionnel, concept, équipe, ouverture. Menés avec toi par des gérants de 4 salons. 1 projet par mois."
 };
 export const ouvrirFaq: Qa[] = [
@@ -25,7 +25,7 @@ export const ouvrirFaq: Qa[] = [
   },
   {
     "q": "Combien coûte une franchise de salon de coiffure ?",
-    "a": "Ça dépend de l'enseigne : un droit d'entrée, une redevance mensuelle sur le chiffre d'affaires, souvent une redevance marketing, en plus des travaux et du stock. Avec Academy Leader, ni droit d'entrée ni redevance : le montant de l'accompagnement t'est donné au premier appel."
+    "a": "Ça dépend de l'enseigne : un droit d'entrée, une redevance mensuelle sur le chiffre d'affaires, souvent une redevance marketing, en plus des travaux et du stock. Avec Éric Di Martino Academy, ni droit d'entrée ni redevance : le montant de l'accompagnement t'est donné au premier appel."
   },
   {
     "q": "Combien coûte un accompagnement à l'ouverture d'un salon de coiffure ?",
@@ -91,7 +91,7 @@ export const accFin: FinalCta = { ...{
 }, href: url.diagnostic };
 
 export const formSeo = {
-  "title": "Formations coiffure Qualiopi en salon, financées OPCO EP | Academy Leader",
+  "title": "Formations coiffure Qualiopi en salon, financées OPCO EP | Éric Di Martino Academy",
   "description": "9 formations certifiées Qualiopi : consultation, head spa, barbier, colorimétrie, IA. Dans ton salon, prise en charge OPCO EP ou FAFCEA."
 };
 export const formFaq: Qa[] = [

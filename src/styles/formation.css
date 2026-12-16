@@ -389,6 +389,13 @@ header nav a.s8:hover{color:#F8F4ED}
   .al-burger{width:34px;height:34px;padding:0 8px;margin-left:0}
   header > div > a:first-child > span:first-child{font-size:17px !important}
 }
+/* « Éric Di Martino Academy » sur deux lignes quand la place manque (mobile et petits portables) */
+@media(max-width:520px), (min-width:881px) and (max-width:1100px){
+  .s4{line-height:1.15}
+  .s4 .s5{display:block}
+  header > div > a:first-child > span:first-child{font-size:16px !important}
+}
+@media(min-width:881px) and (max-width:940px){header nav a.s8{padding-left:9px;padding-right:9px}}
 .al-mnav{display:none}
 @media(max-width:880px){
   .al-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;

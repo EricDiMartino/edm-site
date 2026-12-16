@@ -4,9 +4,9 @@
 // ============================================================
 
 export const tunnelSeo = {
-  diag: { title: 'Diagnostic 2 minutes · Academy Leader' },
-  resa: { title: 'Réserver ton entretien · Academy Leader' },
-  merci: { title: "C'est confirmé · Academy Leader" },
+  diag: { title: 'Diagnostic 2 minutes · Éric Di Martino Academy' },
+  resa: { title: 'Réserver ton entretien · Éric Di Martino Academy' },
+  merci: { title: "C'est confirmé · Éric Di Martino Academy" },
 };
 
 // Questions, score, règles et résultats du diagnostic : voir diagnostic.ts.

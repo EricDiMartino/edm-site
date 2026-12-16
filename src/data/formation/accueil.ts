@@ -13,7 +13,7 @@ import xavierImg from '../../assets/formation/photos/xavier-paolucci-portrait.we
 import lucieImg from '../../assets/formation/photos/lucie-shobbrook-portrait.webp';
 
 export const seo = {
-  title: 'Academy Leader · Formations et accompagnement pour gérants de salon de coiffure',
+  title: 'Éric Di Martino Academy · Formations et accompagnement pour gérants de salon de coiffure',
   description:
     "Ouvrir un salon rentable, le rendre autonome, former ton équipe avec des formations finançables. Par 3 associés qui dirigent 4 salons. Qualiopi.",
 };
@@ -21,7 +21,7 @@ export const seo = {
 export const hero = {
   eyebrow: 'Formations et accompagnement · gérants de salon de coiffure',
   cta: { label: 'Découvre quelle offre est faite pour toi', sub: '2 minutes · réponse immédiate · sans appel', href: url.diagnostic },
-  photo: { src: heroImg, alt: "Eric Di Martino, coiffeur et formateur Academy Leader, en consultation avec une cliente dans son salon" },
+  photo: { src: heroImg, alt: "Eric Di Martino, coiffeur et formateur, en consultation avec une cliente dans son salon" },
 };
 
 /** Bandeau de preuve. « 50+ » et « ★ 4,9 » retirés tant que la source n'est pas fournie. */
@@ -34,7 +34,7 @@ export const stats = [
 
 /** « Academy Leader, c'est quoi ? » — repris tel quel dans le JSON-LD (description). */
 export const enBrefTexte =
-  "Academy Leader est le programme de formation et d'accompagnement propulsé par Eric Di Martino et ses associés. Organisme certifié Qualiopi basé à Montbonnot-Saint-Martin en Isère, il s'adresse aux gérants et futurs gérants de salon de coiffure : ouverture de salon, accompagnement vers des salons autonomes et 9 formations d'équipe finançables par l'OPCO EP ou le FAFCEA. Eric et ses associés dirigent quatre salons en Isère et en Savoie et partagent tous leurs secrets à leurs membres.";
+  "Éric Di Martino Academy est le programme de formation et d'accompagnement propulsé par Eric Di Martino et ses associés. Organisme certifié Qualiopi basé à Montbonnot-Saint-Martin en Isère, il s'adresse aux gérants et futurs gérants de salon de coiffure : ouverture de salon, accompagnement vers des salons autonomes et 9 formations d'équipe finançables par l'OPCO EP ou le FAFCEA. Eric et ses associés dirigent quatre salons en Isère et en Savoie et partagent tous leurs secrets à leurs membres.";
 
 export const parcours = [
   {
