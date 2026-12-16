@@ -396,6 +396,7 @@ header nav a.s8:hover{color:#F8F4ED}
   header > div > a:first-child > span:first-child{font-size:16px !important}
 }
 @media(min-width:881px) and (max-width:940px){header nav a.s8{padding-left:9px;padding-right:9px}}
+@media(max-width:420px){.s222 .s223{font-size:15px}.al-diag-right .s25{white-space:nowrap}}
 .al-mnav{display:none}
 @media(max-width:880px){
   .al-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;
