@@ -747,3 +747,8 @@ header nav a.s8:hover{color:#F8F4ED}
 .al-avatar{overflow:hidden;background:none}.al-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .grecaptcha-badge{visibility:hidden}
 .al-note a,.s259 a{color:inherit;text-decoration:underline}
+
+/* Logo du bouton d'accueil (16/12) */
+header .al-logo{display:block;height:auto;width:220px;max-width:100%}
+@media(max-width:880px){header .al-logo{width:170px}}
+@media(max-width:400px){header .al-logo{width:128px}}

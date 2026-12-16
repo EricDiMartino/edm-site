@@ -209,8 +209,8 @@ export const diag = {
       "id": "q2",
       "o": [
         "Moins de 150 000 €",
-        "150 000 à 300 000 €",
-        "Plus de 300 000 €"
+        "150 000 à 250 000 €",
+        "Plus de 250 000 €"
       ],
       "p": "",
       "q": "Chiffre d'affaires annuel de ton salon",

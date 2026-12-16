@@ -54,7 +54,7 @@ export const ouvrirFin: FinalCta = { ...{
 
 export const accSeo = {
   "title": "Accompagnement gérant de salon de coiffure : 6 mois pour un salon autonome",
-  "description": "Coaching individuel de 6 mois pour salons dès ~300 K€ de CA : rentabilité, prix, flux client, management. 4 nouveaux gérants par mois."
+  "description": "Coaching individuel de 6 mois pour salons dès ~250 K€ de CA : rentabilité, prix, flux client, management. 4 nouveaux gérants par mois."
 };
 export const accFaq: Qa[] = [
   {
@@ -78,7 +78,7 @@ export const accFaq: Qa[] = [
     "a": "Après le rendez-vous d'onboarding, où l'on ouvre ton programme, ton tableau de bord et ton plan sur 6 mois, tu peux demander le remboursement au moindre doute."
   },
   {
-    "q": "Mon salon fait moins de 300 000 €. Je peux quand même ?",
+    "q": "Mon salon fait moins de 250 000 €. Je peux quand même ?",
     "a": "Dans la plupart des cas, non : tu paierais pour des leviers que tu ne peux pas encore actionner. On t'orientera vers une formation financée, qui te fera gagner plus pour beaucoup moins cher."
   }
 ];
@@ -87,7 +87,7 @@ export const accFin: FinalCta = { ...{
   "h": "Tu ne sais pas si c'est ton moment ?",
   "p": "Le diagnostic te le dit en deux minutes. Si ce n'est pas encore l'accompagnement, on te le dira.",
   "cta": "Découvre si c'est ton moment",
-  "sub": "2 minutes · gratuit, sans appel"
+  "sub": "2 minutes · gratuit, sans engagement"
 }, href: url.diagnostic };
 
 export const formSeo = {
