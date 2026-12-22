@@ -16,6 +16,9 @@ export const GHL = {
   timezone: 'Europe/Paris',
   // Pipeline « Diagnostic site » : une fiche par personne qui remplit le diagnostic ou le simulateur
   diagPipeline: { id: 'VErwdqQzrXRc0POfd2TE', value: 7000, source: 'Diagnostic site' },
+  // Projets d'ouverture (diagnostic « Ouverture », simulateur, plaquette, réservation dédiée) : source + étiquette pour les relances.
+  // L'étiquette reste même si la source est remplacée plus tard par un autre formulaire.
+  projetSalon: { source: 'Projet salon', tag: 'projet-salon' },
 };
 
 async function call(path, { method = 'GET', body, version }) {
@@ -76,8 +79,8 @@ export function addNote(contactId, body) {
 
 /** Fiche dans la pipeline « Diagnostic site » (1re étape). Si la personne en a déjà une, elle est
  *  mise à jour sans changer d'étape : un diagnostic refait n'efface pas le suivi en cours. */
-export function upsertDiagOpportunity(contactId, name) {
-  const { id, value, source } = GHL.diagPipeline;
+export function upsertDiagOpportunity(contactId, name, source = GHL.diagPipeline.source) {
+  const { id, value } = GHL.diagPipeline;
   return call('/opportunities/upsert', {
     method: 'POST',
     version: 'v3',

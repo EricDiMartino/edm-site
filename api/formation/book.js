@@ -1,7 +1,7 @@
 // POST /api/formation/book — réserve le créneau choisi dans le calendrier GHL.
 // Sans contactId (visiteur hors diagnostic), le contact est d'abord créé.
 // Réponse : { ok: true, startTime } ou { error: 'slot_taken' | 'invalid' | … }
-import { upsertContact, bookAppointment, calendarFor, verifyCaptcha, json, sameOrigin, clean, isEmail } from './_ghl.js';
+import { GHL, upsertContact, bookAppointment, calendarFor, verifyCaptcha, json, sameOrigin, clean, isEmail } from './_ghl.js';
 
 export async function POST(request) {
   if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
@@ -21,14 +21,15 @@ export async function POST(request) {
     if (!contactId) {
       const email = clean(b.em, 160).toLowerCase();
       if (!firstName || !isEmail(email)) return json({ error: 'invalid' }, 400);
+      const projet = clean(b.cal, 30) === 'ouverture' ? GHL.projetSalon : null; // réservation « Ouvrir un salon »
       try {
         contactId = await upsertContact({
           firstName,
           lastName,
           email,
           phone: clean(b.tel, 30),
-          tags: ['academy-leader', 'rdv-site'],
-          source: 'Réservation ericdimartino.com/formation',
+          tags: ['academy-leader', 'rdv-site', ...(projet ? [projet.tag] : [])],
+          source: projet ? projet.source : 'Réservation ericdimartino.com/formation',
         });
       } catch (e) {
         // erreur sur le contact (téléphone invalide…) : ce n'est pas un créneau pris
