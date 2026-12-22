@@ -1,7 +1,7 @@
 // POST /api/formation/lead — fin du diagnostic : crée/met à jour le contact dans GHL
 // (tags + note avec les réponses), AVANT la réservation : un prospect qui ne réserve pas
 // n'est donc plus perdu. Réponse : { contactId }
-import { upsertContact, addNote, verifyCaptcha, json, sameOrigin, clean, isEmail } from './_ghl.js';
+import { upsertContact, addNote, upsertDiagOpportunity, verifyCaptcha, json, sameOrigin, clean, isEmail } from './_ghl.js';
 
 export async function POST(request) {
   if (!sameOrigin(request)) return json({ error: 'forbidden' }, 403);
@@ -33,6 +33,10 @@ export async function POST(request) {
       .filter(Boolean)
       .join('\n');
     try { await addNote(contactId, note); } catch (e) { console.error('[lead] note', e?.message, e?.data); }
+    // La plaquette n'est pas un diagnostic : pas de fiche. Une erreur ici ne fait pas perdre le contact.
+    if (segment !== 'PLAQUETTE') {
+      try { await upsertDiagOpportunity(contactId, `${firstName} ${lastName}`.trim()); } catch (e) { console.error('[lead] pipeline', e?.message, e?.data); }
+    }
     return json({ contactId });
   } catch (e) {
     console.error('[lead]', e?.message, e?.data);

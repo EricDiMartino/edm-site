@@ -3,7 +3,8 @@
 // Fichier préfixé « _ » : utilitaire, pas une route.
 // Jeton : variable d'env Vercel GHL_PRIVATE_TOKEN (intégration privée du sous-compte
 // « Eric Di Martino - Formation »). Jamais exposé au navigateur.
-// Autorisations : calendars.readonly, calendars/events.(read|write), contacts.(read|write).
+// Autorisations : calendars.readonly, calendars/events.(read|write), contacts.(read|write),
+// opportunities.write (fiches de la pipeline « Diagnostic site »).
 // ============================================================
 
 export const GHL = {
@@ -13,6 +14,8 @@ export const GHL = {
   // Calendriers dédiés, choisis par la page via ?cal= (liste fermée)
   calendars: { ouverture: 'CPGDib4D2kIOntwww7ZE' }, // simulateur page Ouvrir un salon
   timezone: 'Europe/Paris',
+  // Pipeline « Diagnostic site » : une fiche par personne qui remplit le diagnostic ou le simulateur
+  diagPipeline: { id: 'VErwdqQzrXRc0POfd2TE', value: 7000, source: 'Diagnostic site' },
 };
 
 async function call(path, { method = 'GET', body, version }) {
@@ -69,6 +72,17 @@ export async function upsertContact({ firstName, lastName, email, phone, tags = 
 /** Note texte sur le contact (réponses du diagnostic, UTM…). */
 export function addNote(contactId, body) {
   return call(`/contacts/${contactId}/notes`, { method: 'POST', version: '2021-07-28', body: { body } });
+}
+
+/** Fiche dans la pipeline « Diagnostic site » (1re étape). Si la personne en a déjà une, elle est
+ *  mise à jour sans changer d'étape : un diagnostic refait n'efface pas le suivi en cours. */
+export function upsertDiagOpportunity(contactId, name) {
+  const { id, value, source } = GHL.diagPipeline;
+  return call('/opportunities/upsert', {
+    method: 'POST',
+    version: 'v3',
+    body: { locationId: GHL.locationId, pipelineId: id, contactId, name, monetaryValue: value, source },
+  });
 }
 
 /** Réserve un créneau (GHL refuse si le créneau n'est plus libre). */
