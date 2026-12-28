@@ -388,6 +388,15 @@
       ]
     },
     {
+      "source": "/journee-ia-gerants-4m7p/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet"
+        }
+      ]
+    },
+    {
       "source": "/formation-produits-abc-7k2q/(.*)",
       "headers": [
         {
