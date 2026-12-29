@@ -64,6 +64,8 @@ const breadcrumb = buildBreadcrumb([{ name: 'Accueil', item: new URL('/', Astro.
         {offre.actif && <p class="cv-badge">{offre.quantite} consultations offertes · jusqu’au {offre.date}</p>}
         <h1 class="editorial cv-h1">{c.hero.titre} <em class="ital">{c.hero.titreEm}</em></h1>
         <p class="lede cv-lede">{c.hero.lede}</p>
+        <p class="body cv-signature">Une consultation unique, créée par Eric Di Martino.</p>
+        <p class="cv-mention">Méthode déposée à l’INPI (e-Soleau). Eric Di Martino® est une marque enregistrée.</p>
         <div class="cv-actions">
           <a class="btn btn-action" href="#reserver">Réserver ma consultation</a>
           <a class="btn btn-ghost" href="/prestations-coiffure/">Toutes les prestations</a>
@@ -163,6 +165,8 @@ const breadcrumb = buildBreadcrumb([{ name: 'Accueil', item: new URL('/', Astro.
     .cv-h1 { max-width: 18ch; }
     .cv-h1 em { font-style: italic; color: var(--olive); }
     .cv-lede { max-width: 50ch; }
+    .cv-signature { margin: 1.2rem 0 0; color: var(--olive); font-weight: 600; }
+    .cv-mention { margin: 0.35rem 0 0; max-width: 56ch; font-size: 0.76rem; line-height: 1.5; color: var(--muted); }
     .cv-badge { display: inline-block; font-family: var(--sans); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem; margin: 0 0 1.1rem; }
     .cv-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
 

@@ -86,7 +86,7 @@ export const equipe = {
     "Est-ce que la personne qui te conseille a encore un salon aujourd'hui ? Nous oui. Grenoble, Montbonnot, Voiron, Aix-les-Bains et d'autres ouvertures en cours, toujours en nom propre.",
   derniere: { label: 'Dernière ouverture :', texte: 'Février 2026 - 200 m² à Grenoble' },
   associes: [
-    { ini: 'ED', photo: ericImg, nom: 'Eric Di Martino', role: 'La technique et le métier', p: 'Président. A construit la méthode de consultation en 7 étapes. Anime toutes les formations présentielles.' },
+    { ini: 'ED', photo: ericImg, nom: 'Eric Di Martino', role: 'La technique et le métier', p: 'Président. A construit la méthode de consultation en 7 étapes. Anime toutes les formations présentielles.', mention: 'Méthode déposée à l’INPI (e-Soleau). Eric Di Martino® est une marque enregistrée.' },
     { ini: 'XP', photo: xavierImg, nom: 'Xavier Paolucci', role: 'Le business et le pilotage', p: 'Rentabilité par prestation, coût minute, grille tarifaire, management. Blocs Fondations et Management.' },
     { ini: 'LS', photo: lucieImg, nom: 'Lucie Shobbrook', role: "L'acquisition et la marque", p: 'Concept, positionnement, communication, flux client. Tu repars avec un plan, des scripts et une méthode de mesure.' },
   ],

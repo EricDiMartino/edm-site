@@ -125,6 +125,7 @@ const schema = {
               <h3 class="s57">{a.nom}</h3>
               <div class="s58">{a.role}</div>
               <p class="s54">{a.p}</p>
+              {'mention' in a && <p class="s54" style="font-size:12px;opacity:.75;margin-top:6px">{a.mention}</p>}
             </div>
           ))}
         </div>
