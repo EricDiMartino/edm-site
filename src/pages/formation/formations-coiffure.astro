@@ -160,7 +160,7 @@ const schema = {
   <FormationFinalCta data={fin} />
   <script is:inline define:vars={{ FORMS: formations }}>
     // Simulateur de reste à charge — formules de la maquette, NE PAS MODIFIER sans arbitrage :
-    //   aide = min(coût, (heures + 2) × taux × participants)   [forfait 350 € FAFCEA si aide = 'flat']
+    //   aide = min(coût, (heures + 2) × taux × participants)   [FAFCEA si aide = 'flat' : 25 € × 7 h = 175 €, critères 2027]
     //   reste = coût + déplacement − aide   (les « + 2 h » = suivi déclaré au programme)
     var DEPL = [0, 250, 450, 850];
     var s = { fid: 'conso', n: 8, zone: 0 };
@@ -171,7 +171,7 @@ const schema = {
       var n = s.n = Math.max(f.min, Math.min(f.max, s.n));
       var depl = f.depl ? DEPL[s.zone] : 0;
       var cout = f.type === 'personne' ? f.prix * n : f.prix;
-      var aide = f.aide === 'flat' ? 350 : Math.min(cout, (f.h + 2) * f.tx * n);
+      var aide = f.aide === 'flat' ? 175 : Math.min(cout, (f.h + 2) * f.tx * n);
       var rac = cout + depl - aide;
       var pct = Math.round(aide / (cout + depl) * 100);
       set('fsel', 'cat', f.cat); set('fsel', 'nom', f.nom); set('fsel', 'meta', f.meta);
