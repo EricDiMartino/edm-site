@@ -89,12 +89,12 @@ const schema = {
             <button data-form="iaequipe" class="s182">
               <span class="s179">En visio</span>
               <b class="s180">IA & AI Act · ton équipe</b>
-              <span class="s181">7 h · 3 pers. min.</span>
+              <span class="s181">7 h · 4 à 6 personnes</span>
             </button>
             <button data-form="iager" class="s182">
               <span class="s179">En visio</span>
               <b class="s180">IA & AI Act · le gérant</b>
-              <span class="s181">7 h · pour toi seul</span>
+              <span class="s181">7 h · 4 à 6 gérants</span>
             </button>
             <button data-form="prox" class="s182">
               <span class="s179">En visio</span>
@@ -180,7 +180,7 @@ const schema = {
       set('fsel', 'hook', f.hook); set('fsel', 'why', f.why);
       set('sim', 'nLabel', f.type === 'personne' ? 'Nombre de participants' : 'Personnes à former');
       set('sim', 'n', String(n));
-      set('sim', 'cap', f.min > 1 ? f.min + ' participants minimum' : (f.max === 1 ? 'Formation individuelle' : "Forfait groupe, jusqu'à " + f.max + ' personnes'));
+      set('sim', 'cap', f.min > 1 ? 'De ' + f.min + ' à ' + f.max + ' participants' : (f.max === 1 ? 'Ta place, dans un groupe de 4 à 6 gérants' : "Forfait groupe, jusqu'à " + f.max + ' personnes'));
       set('sim', 'cout', eur(cout)); set('sim', 'depl', f.depl ? eur(depl) : 'aucun');
       set('sim', 'org', f.aide === 'flat' ? 'FAFCEA' : 'OPCO EP'); set('sim', 'aide', eur(aide));
       set('sim', 'rac', eur(rac)); set('sim', 'per', n > 1 ? 'soit ' + eur(rac / n) + ' par personne' : '');
