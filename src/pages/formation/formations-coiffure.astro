@@ -39,13 +39,12 @@ const schema = {
     <section class="s168">
       <div class="s33">
         <div class="s12">Formations coiffure · Certifié Qualiopi n° 25FOR01783.1</div>
-        <h1 class="s169">Formations coiffure et business, <br><span class="s125">jusqu'à 0 €* de reste à charge.</span></h1>
-        <p class="s170">Animées par Eric Di Martino, dans ton salon ou en visio. Ce n'est pas une remise, c'est <b class="s82">ton budget formation OPCO ou FAFCEA</b>. Une seule condition : la demande part avant le début de la formation. On peut monter le dossier avec toi.</p><div class="s171">
+        <h1 class="s169">Formations coiffure et business, <br><span class="s125">dans ton salon ou en visio.</span></h1>
+        <p class="s170">Animées par Eric Di Martino. La prise en charge n'est pas une remise, c'est <b class="s82">ton budget formation OPCO ou FAFCEA</b>. Une seule condition : la demande part avant le début de la formation. On peut monter le dossier avec toi.</p><div class="s171">
           <a href="#cat" class="s172"><b class="s18">DÉCOUVRIR LES FORMATIONS</b><span class="s19">et mon reste à charge.</span></a>
         </div>
         <div class="s173">
-            <div class="s174"><div class="s175"><span class="s5">25 € HT/h</span></div><div class="s25">formations métier · OPCO EP</div></div>
-            <div class="s174"><div class="s175"><span class="s5">30 € HT/h</span></div><div class="s25">formations transverses · OPCO EP</div></div>
+            <div class="s174"><div class="s175"><span class="s5">25 € HT/h</span></div><div class="s25">métier et transverses · OPCO EP</div></div>
             <div class="s174"><div class="s175"><span class="s5">Jusqu'à 8</span></div><div class="s25">personnes par session</div></div>
             <div class="s174"><div class="s175"><span class="s5">+ 2 h</span></div><div class="s25">de suivi à 2 semaines, inclus</div></div>
         </div>
@@ -128,13 +127,13 @@ const schema = {
             <div class="s206">
               <div class="s207"><span>Formation</span><b class="s15"><span data-sim="cout">3 500 €</span></b></div>
               <div class="s207"><span>Déplacement</span><b class="s15"><span data-sim="depl">0 €</span></b></div>
-              <div class="s207"><span>Prise en charge <span data-sim="org">OPCO EP</span></span><b class="s208">− <span data-sim="aide">3 500 €</span></b></div>
+              <div class="s207"><span>Prise en charge <span data-sim="org">OPCO EP</span></span><b class="s208">− <span data-sim="aide">2 800 €</span></b></div>
             </div>
-            <div class="s209"><div class="s210" data-sim="bar"></div></div>
+            <div class="s209"><div class="s210" data-sim="bar" style="width:80%"></div></div>
             <div class="s211">
-              <div class="s25">Il te reste à payer</div>
-              <div class="s212"><span data-sim="rac">0 €</span></div>
-              <div class="s25"><span data-sim="per">soit 0 € par personne</span></div>
+              <div class="s25">Il te reste à payer *</div>
+              <div class="s212"><span data-sim="rac">700 €</span></div>
+              <div class="s25"><span data-sim="per">soit 88 € par personne</span></div>
             </div>
             <a href="/formation/reserver/" class="s213"><b class="s214">Réserver cette session</b><span class="s19">On monte le dossier de financement avec toi</span></a>
             <p class="s215">* Sous réserve de tes droits disponibles et du plafond annuel de ton entreprise. Forfaits de déplacement indicatifs.</p>
@@ -161,8 +160,8 @@ const schema = {
   <FormationFinalCta data={fin} />
   <script is:inline define:vars={{ FORMS: formations }}>
     // Simulateur de reste à charge — formules de la maquette, NE PAS MODIFIER sans arbitrage :
-    //   aide = min(coût, (heures + 2) × taux × participants)   [FAFCEA si aide = 'flat' : 25 € × 7 h = 175 €, critères 2027]
-    //   reste = coût + déplacement − aide   (les « + 2 h » = suivi déclaré au programme)
+    //   aide = min(coût, heures × taux × participants)   [FAFCEA si aide = 'flat' : 25 € × 7 h = 175 €, critères 2027]
+    //   reste = coût + déplacement − aide   (heures du programme)
     var DEPL = [0, 250, 450, 850];
     var s = { fid: 'conso', n: 8, zone: 0 };
     var eur = function (v) { return Math.round(v).toLocaleString('fr-FR') + ' €'; };
@@ -172,7 +171,7 @@ const schema = {
       var n = s.n = Math.max(f.min, Math.min(f.max, s.n));
       var depl = f.depl ? DEPL[s.zone] : 0;
       var cout = f.type === 'personne' ? f.prix * n : f.prix;
-      var aide = f.aide === 'flat' ? 175 : Math.min(cout, (f.h + 2) * f.tx * n);
+      var aide = f.aide === 'flat' ? 175 : Math.min(cout, f.h * f.tx * n);
       var rac = cout + depl - aide;
       var pct = Math.round(aide / (cout + depl) * 100);
       set('fsel', 'cat', f.cat); set('fsel', 'nom', f.nom); set('fsel', 'meta', f.meta);

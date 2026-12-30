@@ -62,7 +62,7 @@ export const parcours = [
     h: 'Forme ton équipe dans ton salon',
     p: "9 formations pour les coiffeurs qui visent le premium. Des parcours sur mesure où l'on livre tous les secrets techniques et d'organisation de nos salons.",
     tag: 'Certifié Qualiopi · OPCO EP ou FAFCEA',
-    price: '0 € de reste à charge*',
+    price: 'Dès 2 000 € HT',
     cap: "Jusqu'à 8 pers.",
     cta: 'Voir le catalogue →',
     href: url.formations,
@@ -94,7 +94,7 @@ export const equipe = {
 
 export const faq: Qa[] = [
   { q: 'Quelle offre choisir entre formation, accompagnement et ouverture ?', a: "Ça dépend de ta situation : un projet d'ouverture relève de l'accompagnement ouverture, un salon à partir de ~250 000 € de CA de l'accompagnement Salon Autonome, une équipe à faire monter d'une formation financée. Le diagnostic de 2 minutes te le dit." },
-  { q: 'Les formations sont-elles financées ?', a: "Oui. L'OPCO EP prend en charge 25 € HT de l'heure sur les formations métier et 30 € HT sur les transverses, pour les salariés. Les gérants TNS relèvent du FAFCEA. Le reste à charge peut tomber à 0 €, sous réserve de ton plafond annuel." },
+  { q: 'Les formations sont-elles financées ?', a: "Oui. L'OPCO EP prend en charge jusqu'à 25 € HT de l'heure et par salarié, dans la limite du plafond annuel de ton entreprise. Les gérants TNS relèvent du FAFCEA. On calcule ton reste à charge avec toi avant de réserver." },
   { q: 'Où intervenez-vous ?', a: "Les formations présentielles ont lieu dans ton salon, partout en France, avec un forfait de déplacement selon la zone. L'accompagnement et les formations IA se font en visio." },
   { q: 'Qui sont les formateurs ?', a: "Eric Di Martino, Xavier Paolucci et Lucie Shobbrook, associés d'EDXP Formation. Ils dirigent quatre salons (Grenoble, Montbonnot, Voiron, Aix-les-Bains), 27 collaborateurs et 1,5 M€ de chiffre d'affaires." },
   { q: "Combien coûte l'accompagnement ?", a: "Il dépend de ton salon, c'est pourquoi on ne l'affiche pas ici. Ce que l'on peut te dire : nos membres le rentabilisent en 1 à 3 mois selon leur chiffre d'affaires de départ. La vraie question, c'est de savoir si tu fais partie de ceux qui passent à l'action. Le diagnostic te le dit en 2 minutes." },

@@ -97,7 +97,7 @@ export const formSeo = {
 export const formFaq: Qa[] = [
   {
     "q": "Comment fonctionne la prise en charge OPCO EP en coiffure ?",
-    "a": "La branche coiffure finance 25 € HT de l'heure sur les formations métier et 30 € HT sur les transverses, par participant salarié. Tu avances, l'OPCO rembourse. On fournit convention, programme et émargement."
+    "a": "La branche coiffure finance jusqu'à 25 € HT de l'heure par salarié, formations métier et transverses. Tu avances, l'OPCO rembourse. On fournit convention, programme et émargement."
   },
   {
     "q": "Quand faut-il déposer la demande ?",
@@ -113,7 +113,7 @@ export const formFaq: Qa[] = [
   },
   {
     "q": "Y a-t-il un suivi après la formation ?",
-    "a": "Oui, un point de 2 h deux semaines après, déclaré au programme et donc finançable."
+    "a": "Oui, un point de 2 h deux semaines après, inclus."
   }
 ];
 export const formFin: FinalCta = { ...{

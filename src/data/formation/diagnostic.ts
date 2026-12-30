@@ -493,8 +493,8 @@ export const diag = {
           "v": "Formation en salon"
         },
         {
-          "k": "Reste à charge",
-          "v": "Dès 0 € *"
+          "k": "Durée",
+          "v": "1 à 2 jours"
         },
         {
           "k": "Financement",
