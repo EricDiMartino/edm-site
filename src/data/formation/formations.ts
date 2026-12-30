@@ -1,7 +1,7 @@
 // ============================================================
 // ACADEMY LEADER — les 9 formations (catalogue + simulateur de /formation/formations-coiffure).
 // Copie exacte du tableau FORMS de la maquette. h = heures, tx = taux OPCO €/h, prix HT,
-// type forfait|personne, min/max participants, depl = forfait déplacement, aide heure|flat (350 € FAFCEA).
+// type forfait|personne, min/max participants, depl = forfait déplacement, aide heure|flat (FAFCEA : 25 € × 7 h = 175 €).
 // ============================================================
 
 export const formations = [
@@ -118,14 +118,14 @@ export const formations = [
     "grp": "En visio",
     "cat": "Visio · transverse · conformité",
     "nom": "IA & AI Act · ton équipe",
-    "court": "7 h · 3 pers. min.",
-    "meta": "7 h en visio · cohorte mensuelle · 3 participants minimum",
+    "court": "7 h · 4 à 6 personnes",
+    "meta": "7 h en visio · cohorte mensuelle · de 4 à 6 participants",
     "h": 7,
-    "tx": 30,
-    "prix": 350,
+    "tx": 25,
+    "prix": 250,
     "type": "personne",
-    "min": 3,
-    "max": 20,
+    "min": 4,
+    "max": 6,
     "depl": false,
     "aide": "heure",
     "why": "quelqu'un dans ton salon utilise déjà ChatGPT, et tu n'as aucune trace de formation.",
@@ -136,12 +136,12 @@ export const formations = [
     "grp": "En visio",
     "cat": "Visio · gérant · FAFCEA",
     "nom": "IA & AI Act · le gérant",
-    "court": "7 h · pour toi seul",
-    "meta": "7 h en visio · cohorte mensuelle · pour toi seul",
+    "court": "7 h · 4 à 6 gérants",
+    "meta": "7 h en visio · cohorte mensuelle · groupe de 4 à 6 gérants",
     "h": 7,
     "tx": 30,
-    "prix": 1200,
-    "type": "forfait",
+    "prix": 250,
+    "type": "personne",
     "min": 1,
     "max": 1,
     "depl": false,

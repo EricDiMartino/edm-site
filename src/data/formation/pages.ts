@@ -105,7 +105,7 @@ export const formFaq: Qa[] = [
   },
   {
     "q": "Je suis gérant TNS, suis-je éligible ?",
-    "a": "Pas à l'OPCO EP. Les gérants TNS relèvent du FAFCEA, avec une prise en charge de l'ordre de 350 € sur la formation IA gérant, à confirmer selon tes droits."
+    "a": "Pas à l'OPCO EP. Les gérants TNS relèvent du FAFCEA, avec une prise en charge de l'ordre de 175 € sur la formation IA gérant, à confirmer selon tes droits."
   },
   {
     "q": "La formation a-t-elle lieu dans mon salon ?",

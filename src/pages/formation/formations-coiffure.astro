@@ -89,12 +89,12 @@ const schema = {
             <button data-form="iaequipe" class="s182">
               <span class="s179">En visio</span>
               <b class="s180">IA & AI Act · ton équipe</b>
-              <span class="s181">7 h · 3 pers. min.</span>
+              <span class="s181">7 h · 4 à 6 personnes</span>
             </button>
             <button data-form="iager" class="s182">
               <span class="s179">En visio</span>
               <b class="s180">IA & AI Act · le gérant</b>
-              <span class="s181">7 h · pour toi seul</span>
+              <span class="s181">7 h · 4 à 6 gérants</span>
             </button>
             <button data-form="prox" class="s182">
               <span class="s179">En visio</span>
@@ -161,7 +161,7 @@ const schema = {
   <FormationFinalCta data={fin} />
   <script is:inline define:vars={{ FORMS: formations }}>
     // Simulateur de reste à charge — formules de la maquette, NE PAS MODIFIER sans arbitrage :
-    //   aide = min(coût, (heures + 2) × taux × participants)   [forfait 350 € FAFCEA si aide = 'flat']
+    //   aide = min(coût, (heures + 2) × taux × participants)   [FAFCEA si aide = 'flat' : 25 € × 7 h = 175 €, critères 2027]
     //   reste = coût + déplacement − aide   (les « + 2 h » = suivi déclaré au programme)
     var DEPL = [0, 250, 450, 850];
     var s = { fid: 'conso', n: 8, zone: 0 };
@@ -172,7 +172,7 @@ const schema = {
       var n = s.n = Math.max(f.min, Math.min(f.max, s.n));
       var depl = f.depl ? DEPL[s.zone] : 0;
       var cout = f.type === 'personne' ? f.prix * n : f.prix;
-      var aide = f.aide === 'flat' ? 350 : Math.min(cout, (f.h + 2) * f.tx * n);
+      var aide = f.aide === 'flat' ? 175 : Math.min(cout, (f.h + 2) * f.tx * n);
       var rac = cout + depl - aide;
       var pct = Math.round(aide / (cout + depl) * 100);
       set('fsel', 'cat', f.cat); set('fsel', 'nom', f.nom); set('fsel', 'meta', f.meta);
@@ -182,7 +182,7 @@ const schema = {
       var mention = document.querySelector('[data-mention="conso"]'); if (mention) mention.hidden = f.id !== 'conso';
       set('sim', 'nLabel', f.type === 'personne' ? 'Nombre de participants' : 'Personnes à former');
       set('sim', 'n', String(n));
-      set('sim', 'cap', f.min > 1 ? f.min + ' participants minimum' : (f.max === 1 ? 'Formation individuelle' : "Forfait groupe, jusqu'à " + f.max + ' personnes'));
+      set('sim', 'cap', f.min > 1 ? 'De ' + f.min + ' à ' + f.max + ' participants' : (f.max === 1 ? 'Ta place, dans un groupe de 4 à 6 gérants' : "Forfait groupe, jusqu'à " + f.max + ' personnes'));
       set('sim', 'cout', eur(cout)); set('sim', 'depl', f.depl ? eur(depl) : 'aucun');
       set('sim', 'org', f.aide === 'flat' ? 'FAFCEA' : 'OPCO EP'); set('sim', 'aide', eur(aide));
       set('sim', 'rac', eur(rac)); set('sim', 'per', n > 1 ? 'soit ' + eur(rac / n) + ' par personne' : '');
