@@ -49,6 +49,11 @@ const demoGroups = [
       #planity-appointment { max-width: 860px; margin: 0 auto; }
       .planity_appointment_step_wrapper { width: 100%; }
       .css-1u1908p { display: none; } /* masque le titre Planity (best-effort) */
+      /* ---- confirmation d'achat d'un bon cadeau ---- */
+      .gift { max-width: 520px; margin: 0 auto; padding: 4rem 0 3rem; text-align: center; }
+      .gift-titre { font-weight: 600; font-size: 1.35rem; line-height: 1.35; margin: 0 0 0.9rem; outline: none; }
+      .gift-texte { font-size: 0.95rem; line-height: 1.6; color: #807f70; margin: 0 0 1.75rem; }
+      .gift-retour { font-weight: 500; font-size: 0.95rem; color: #fff; background: var(--bk-accent); border: 0; border-radius: 4px; padding: 0.85rem 1.5rem; cursor: pointer; }
       /* ---- aperçu (mock) ---- */
       .demo { max-width: 760px; margin: 0 auto; }
       .demo-banner { background: #f7f3ea; border: 1px solid rgba(38,38,31,0.1); border-radius: 4px; padding: 0.7rem 1rem; font-size: 0.8rem; color: #807f70; text-align: center; margin-bottom: 1.75rem; }
@@ -65,6 +70,12 @@ const demoGroups = [
   <body>
     <div id="planity-loader" class="pl-loader"><div class="pl-spin"></div><p>Chargement des prestations…</p></div>
     <div id="planity-appointment"></div>
+
+    <div id="gift-confirmation" class="gift" hidden>
+      <h1 class="gift-titre" id="gift-titre" tabindex="-1">Merci, votre achat de bon cadeau est confirmé.</h1>
+      <p class="gift-texte">Vous pouvez aussi prendre rendez-vous en ligne dès maintenant.</p>
+      <button type="button" class="gift-retour" id="gift-retour">Revenir à la réservation</button>
+    </div>
 
     <div id="demo-root" hidden>
       <div class="demo">
@@ -124,12 +135,41 @@ const demoGroups = [
           } catch (err) {}
         }
 
+        // Bon cadeau acheté. Avec giftVoucherRedirect, Planity n'affiche plus sa propre confirmation :
+        // c'est à nous de le faire. Ses arguments ne sont pas connus → on n'en dépend pas.
+        // Un seul push par chargement : on ne quitte la confirmation qu'en rechargeant l'iframe.
+        var giftSent = false;
+        function edmGiftPush() {
+          if (giftSent) return;
+          giftSent = true;
+          try {
+            var dl = (window.parent && window.parent !== window && window.parent.dataLayer)
+              ? window.parent.dataLayer
+              : (window.dataLayer = window.dataLayer || []);
+            dl.push({
+              event: 'gift_purchased',
+              salon: salonSlug || key,
+              page_origine: pageOrigine,
+              location: '/reserver-widget',
+            });
+          } catch (err) {} // le suivi ne doit jamais empêcher la confirmation
+        }
+        function edmGiftConfirmation() {
+          loader.style.display = 'none';
+          c.style.display = 'none'; // masqué, jamais vidé : ce DOM appartient à Planity
+          document.getElementById('gift-confirmation').hidden = false;
+          window.scrollTo(0, 0);
+          document.getElementById('gift-titre').focus(); // lecteurs d'écran + remonte la page hôte
+        }
+        document.getElementById('gift-retour').addEventListener('click', function () { window.location.reload(); });
+
         window.planity.options = {
           onServiceAdd: function () { window.scrollTo(0, 0); },
           appointmentCallback: function (e) { edmBookingPush(e); },
           // no-op volontaire : conserve le comportement du widget (évite le window.location.reload()
           // du parcours sans compte). Ne pousse rien — c'est appointmentCallback qui pousse.
           appointmentRedirect: function () {},
+          giftVoucherRedirect: function () { edmGiftPush(); edmGiftConfirmation(); },
         };
         var cat = qs.get('cat');
         if (cat) window.planity.options.serviceSetsWhitelist = cat.split(',').map(function (s) { return s.trim(); });
